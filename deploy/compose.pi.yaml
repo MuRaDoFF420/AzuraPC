@@ -1,0 +1,93 @@
+name: azurapc
+
+x-service: &service
+  restart: unless-stopped
+  pull_policy: never
+  logging:
+    driver: json-file
+    options:
+      max-size: 5m
+      max-file: "3"
+
+services:
+  db:
+    <<: *service
+    image: postgres@sha256:13549a9e842d6c688c77087e518976f54fa998fb961eeb642e9f86ff0af27caa
+    environment:
+      POSTGRES_USER: azurapc_app
+      POSTGRES_DB: azurapc
+    entrypoint: ["sh","-ec",'export POSTGRES_PASSWORD=$$(head -c 48 /dev/urandom | base64); exec docker-entrypoint.sh "$$@"',"sh"]
+    cpus: 1
+    pids_limit: 96
+    command: ["postgres","-c","shared_buffers=48MB","-c","max_connections=40","-c","work_mem=2MB", "-c", "log_statement=none", "-c", "log_min_error_statement=panic", "-c", "log_parameter_max_length_on_error=0"]
+    networks: [data]
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "azurapc_app", "-d", "azurapc", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 4s
+      retries: 8
+  app:
+    <<: *service
+    image: azurapc:pi-02437ff7
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [data, front, providers]
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    cpus: 1.5
+    pids_limit: 180
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+      - /opt/azurapc/.next/cache:rw,uid=1000,gid=1000,size=128m
+    volumes:
+      - ./keys:/run/secrets:ro
+    env_file: [./private/site.env]
+    environment:
+      NODE_OPTIONS: "--max-old-space-size=384"
+      UV_THREADPOOL_SIZE: "2"
+      AZURAPC_ENV: production
+      BETTER_AUTH_URL: https://azurapc.site
+      LEGAL_ACCEPTANCE_ENFORCED: "true"
+      QUOTE_SUBMISSION_ENABLED: "false"
+      ACCOUNT_LIFECYCLE_ENABLED: "true"
+      CUSTOMER_DELETION_ENABLED: "false"
+    healthcheck:
+      test: ["CMD", "node", "container/health.mjs"]
+      interval: 15s
+      timeout: 8s
+      start_interval: 2s
+      start_period: 20s
+      retries: 4
+  edge:
+    <<: *service
+    platform: linux/arm64
+    image: nginx@sha256:552e7481ca93ffccd046aa658dbbed22caefbc09c66fa7cd247cbb90b8a5c609
+    user: "101:101"
+    entrypoint: ["nginx", "-g", "daemon off;"]
+    depends_on:
+      app: {condition: service_healthy}
+    ports: ["127.0.0.1:3103:8080"]
+    networks: [front, loopback]
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=64m"]
+    volumes:
+      - ./site-nginx.conf:/etc/nginx/nginx.conf:ro
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 15s
+      timeout: 5s
+      start_interval: 2s
+      start_period: 10s
+      retries: 3
+
+networks:
+  data: {internal: true}
+  front: {internal: true}
+  providers: {}
+  loopback: {}

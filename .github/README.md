@@ -37,4 +37,11 @@ docker build -t azurapc:local web
 
 Bu repozitoriya mənbə kodunu saxlayır. `.env` faylları, açarlar, verilənlər bazası, istifadəçi qeydləri, ehtiyat nüsxələr və şəxsi iş materialları daxil edilməyib. SQL tarixçəsində ayrıca təsdiq tələb edən dəyişikliklər var. Bütün faylları ardıcıl olaraq işlətməyin.
 
-Tətbiqi işə salmaq üçün ayrıca PostgreSQL bazası, uyğun sxem və təhlükəsiz mühit konfiqurasiyası tələb olunur. `deploy/compose.yaml` ARM64 sınağı üçündür. Raspberry Pi-yə keçid üçün ayrıca buraxılış və bərpa yoxlaması lazımdır.
+Tətbiqi işə salmaq üçün ayrıca PostgreSQL bazası, uyğun sxem və təhlükəsiz mühit konfiqurasiyası tələb olunur. `deploy/compose.yaml` ARM64 sınağı üçündür. Raspberry Pi üçün aşağıdakı konfiqurasiyadan istifadə olunur.
+
+## Raspberry Pi
+
+- Canlı qurulumda `deploy/compose.pi.yaml` faylı `compose.yaml` adı ilə və `deploy/site-nginx.conf` eyni qovluqda yerləşir. İmiclər serverdə əvvəlcədən olmalıdır. Tətbiq imici `azurapc:pi-02437ff7` (ARM64) kimi işarələnib.
+- Nginx `/admin` və `/api/admin` sorğularını tətbiqə ötürür. Tətbiq admin rolunu yoxlayır. `/admin/users` müştəri girişini dayandırmağa, bərpa etməyə və sessiyaları bağlamağa imkan verir. Bu əməliyyatlar üçün son 15 dəqiqədə giriş tələb olunur. Hesab silmə bağlıdır.
+- İşlək baza, PostgreSQL rolları, `public.runtime_approval` qeydi, `private/site.env`, `keys/` və tunel ayrıca qurulur. İstifadəçi idarəetməsi üçün məhdud `azurapc_lifecycle_executor` rolu və ayrıca `keys/executor_password` lazımdır.
+- GitHub-dan tətbiqin kodunu və bu konfiqurasiya fayllarını əldə etmək mümkündür. Hesabları, yığımları və məxfi açarları repozitoriyadan bərpa etmək olmur.
