@@ -1,0 +1,147 @@
+/* Industrial Blue. The server default is independent of the OS palette. */
+:root {
+  color-scheme:dark;
+  --background:#08111d;
+  --surface:#101e30;
+  --surface-subtle:#0c1828;
+  --surface-elevated:#162b43;
+  --surface-hover:#233a58;
+  --foreground:#f2f6fc;
+  --reading:#d2dcea;
+  --muted-foreground:#b3c5da;
+  --border:#34465d;
+  --border-subtle:#283b51;
+  --border-strong:#6383a6;
+  --action:#2861db;
+  --action-hover:#194db9;
+  --on-action:#fff;
+  --selected:#235ace;
+  --edge:#7cc3ff;
+  --success:#57d6ae;
+  --caution:#f7c66a;
+  --danger:#ff938d;
+  --primary:#a9cff5;
+  --primary-foreground:#101c2d;
+  --azura:#3978f6;
+  --titanium:#aab4c0;
+  --nav-text:#d6e1ef;
+  --nav-current:#e7f2ff;
+  --nav-hover:#254261;
+  --notice:#1b304b;
+  --link:var(--edge);
+  --visited:#d7bcff;
+  --focus:var(--edge);
+  --halo:#7cc3ff40;
+  --shadow:#07111d66;
+  --overlay:#020a15cc;
+  --field:var(--surface);
+  --disabled:var(--surface-elevated);
+  --disabled-text:var(--muted-foreground);
+  --glow:#274669;
+  --studio-key:#406594;
+  --studio-fill:#1e3b5d;
+  --ground:#020711;
+  --penumbra:#050e1ed9;
+  --rule:#a9cff57d;
+  --media-line:#547695;
+  --chassis:#0c1929;
+  --chassis-panel:#122944;
+  --chassis-line:#6687ad;
+  --chassis-edge:#426485;
+  scrollbar-color:var(--border-strong) var(--surface-subtle);
+  accent-color:var(--action);
+  background:var(--background);
+}
+:root[data-theme="light"] {
+  color-scheme:light;
+  --background:#e8eef5;
+  --surface:#f8fafd;
+  --surface-subtle:#eff4fa;
+  --surface-elevated:#dbe8f7;
+  --surface-hover:#cfdef1;
+  --foreground:#102037;
+  --reading:#2c4059;
+  --muted-foreground:#405572;
+  --border:#acbfd4;
+  --border-subtle:#c6d3e2;
+  --border-strong:#607997;
+  --action:#1c55cc;
+  --action-hover:#133f9e;
+  --selected:#174cba;
+  --edge:#1449b9;
+  --success:#006044;
+  --caution:#764600;
+  --danger:#a32322;
+  --primary:#184a9f;
+  --primary-foreground:#f7fbff;
+  --azura:#255dd1;
+  --titanium:#435670;
+  --nav-text:#203956;
+  --nav-current:#0c3579;
+  --nav-hover:#d3e2f5;
+  --notice:#e0ecfc;
+  --visited:#503789;
+  --halo:#2861db30;
+  --shadow:#243a581f;
+  --overlay:#0b1b326e;
+  --field:#fbfdff;
+  --glow:#c7dbf1;
+  --studio-key:#fbfdff;
+  --studio-fill:#ccdef2;
+  --ground:#183359a1;
+  --penumbra:#263f613d;
+  --rule:#315b9f;
+  --media-line:#557497;
+  --chassis:#dbe7f4;
+  --chassis-panel:#edf4fb;
+  --chassis-line:#527193;
+  --chassis-edge:#6582a4;
+}
+.theme-switch {
+  display:inline-grid;place-items:center;flex:none;width:44px;height:44px;
+  cursor:pointer;background:transparent;border:1px solid var(--border-strong);
+  border-radius:6px;color:var(--nav-current);padding:0;
+}
+.theme-switch:hover{background:var(--nav-hover)}
+.theme-switch:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.theme-switch .moon,[data-theme=light] .theme-switch .sun{display:none}
+[data-theme=light] .theme-switch .moon{display:block}
+@media (prefers-reduced-motion:no-preference){
+  .theme-switch svg{transition:transform 160ms ease}
+  .theme-switch:is(:hover,:focus-visible) svg{transform:rotate(15deg)}
+}
+.store-header .theme-switch,.auth-panel-header .theme-switch{margin-inline-start:auto}
+.auth-page .auth-panel-header{gap:8px 12px}
+.auth-page .auth-panel-header .auth-wordmark{margin:0}
+.auth-page .auth-panel-header .auth-home-link{margin-inline-start:auto}
+@media(max-width:375px){
+  .store-header .brand-link img{width:clamp(116px,39vw,146px);height:auto}
+  .store-header .menu-trigger{gap:6px;padding-inline:9px;white-space:nowrap}
+  .auth-panel-header .auth-wordmark img{width:138px;height:auto}
+}
+@media(min-width:761px) and (max-width:1199px){
+  .store-header .brand-link img{width:clamp(123px,16vw,166px);height:auto}
+  .storefront .store-header{gap:8px;flex-wrap:wrap}
+  .storefront .store-header .store-navigation{gap:3px;font-size:14px;flex-wrap:wrap}
+  .storefront .store-header .store-navigation a{padding-inline:6px;margin:0}
+  .store-header .store-navigation .animated-icon{display:none}
+}
+@media(forced-colors:none){
+  [data-theme=light] :is(.brand-link,.auth-wordmark) img{content:url(/brand/wordmark-light.svg)}
+  [data-theme=light] .signature{background:linear-gradient(112deg,#102037,#184a9f 65%,#2861db)}
+}
+@media(forced-colors:active){
+  :root{scrollbar-color:auto}
+  .theme-switch{border-color:ButtonText;color:ButtonText}
+  .theme-switch:focus-visible{outline-color:Highlight}
+}
+/* The authentication artwork keeps its own dark backdrop. */
+.auth-page .auth-benefits{color:#f2f6fc;--primary:#a9cff5}
+.locator span{color:#f2f6fc}
+.storefront .pc-workbench .pc-categories button[aria-pressed=true]{color:var(--foreground)}
+.auth-page .auth-submit:disabled, :is(.storefront,.auth-page) .control:disabled {
+  background:var(--disabled);color:var(--disabled-text);
+}
+.auth-page .auth-field input{background:var(--field)}
+.storefront .media-slot svg{color:var(--media-line)}
+.storefront .auth-notice[role=alert],.auth-page .auth-notice[role=alert]{border-inline-start:3px solid var(--danger)}

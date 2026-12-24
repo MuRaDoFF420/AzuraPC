@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-labelledby="title description">
+  <title id="title">AzuraPC nümayiş vizualı</title>
+  <desc id="description">Məhsul şəkli mövcud olmadıqda göstərilən neytral AzuraPC nümayiş vizualı.</desc>
+  <rect width="960" height="720" fill="#111111"/>
+  <rect x="92" y="72" width="776" height="576" rx="28" fill="#181818" stroke="#3a3a3a" stroke-width="4"/>
+  <path d="M270 250h420v220H270z" fill="none" stroke="#f5f5f5" stroke-width="12"/>
+  <path d="M330 310h300M330 370h180M330 430h240" stroke="#a3a3a3" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="746" cy="472" r="58" fill="#f5f5f5"/>
+  <path d="M746 440v42M746 506h.01" stroke="#111111" stroke-width="12" stroke-linecap="round"/>
+  <text x="480" y="574" fill="#f5f5f5" font-family="Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle">AZURAPC · NÜMAYİŞ VİZUALI</text>
+</svg>

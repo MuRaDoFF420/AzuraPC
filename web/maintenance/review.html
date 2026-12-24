@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="az">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AzuraPC — Sahib yoxlaması</title><link rel="stylesheet" href="/review.css"><script src="/review.js" defer></script></head>
+<body><main>
+  <header>
+    <a href="http://127.0.0.1:3000/admin/components/candidates">← Admin paneli</a>
+    <h1>Sahib yoxlaması</h1>
+    <p>Mənbələri yoxlayın. Model üzrə qərar verin.</p>
+    <div class="toolbar"><button id="refresh">Növbəni yenilə</button><span id="sessionStatus" class="session-badge" hidden></span><a id="login" href="http://127.0.0.1:3000/login?returnTo=http%3A%2F%2F127.0.0.1%3A3200%2F" target="_blank" rel="noopener">Hesaba daxil ol</a></div>
+  </header>
+  <p id="status" role="status" aria-live="polite"></p>
+  <p id="sessionNotice" class="notice" hidden></p>
+  <section id="counts" class="counts" aria-label="Namizəd sayları"></section>
+  <div class="workbench">
+    <aside aria-label="Namizəd növbəsi">
+      <h2>Yoxlama növbəsi</h2>
+      <p class="small">Əvvəl gözləyənlər, sonra rədd edilənlər və təsdiqlənənlər. Hər qrupda ən yeni əvvəl.</p>
+      <div id="queue"></div>
+      <nav class="toolbar" aria-label="Növbə səhifələri"><button id="previous" disabled>Əvvəlki</button><span id="pagination"></span><button id="next" disabled>Növbəti</button></nav>
+    </aside>
+    <section id="empty" class="empty"><h2>Yoxlama üçün model seçin</h2><p>Mənbələr, texniki faktlar və əvvəlki qərarlar burada göstəriləcək.</p></section>
+    <section id="detail" hidden aria-labelledby="title">
+      <div id="detailStatus"></div><h2 id="title" tabindex="-1"></h2><p id="identity"></p>
+      <section aria-labelledby="sourceHeading"><h3 id="sourceHeading">Mənbə və istifadə hüququ</h3>
+        <dl id="sourceFacts"></dl><p id="rightsWarning" class="notice"></p>
+        <h4>İlkin mənbə qeydi</h4><p id="sourceNotes" class="preserve"></p>
+        <div id="references" class="references"></div>
+      </section>
+      <section aria-labelledby="datesHeading"><h3 id="datesHeading">Müşahidə və qərar vaxtı</h3><dl id="dates"></dl><p class="small">Qərarın dəqiq vaxtı yadda saxlanarkən serverdə qeydə alınır. İlkin müşahidə tarixi dəyişmir.</p></section>
+      <section aria-labelledby="factsHeading"><h3 id="factsHeading">Texniki faktlar və sübutlar</h3><div id="facts"></div></section>
+      <section><h3>Fakt xülasəsi</h3><p id="summary" class="preserve"></p><p class="small">Saxlanmış, sahə üzrə sübutla əlaqəli məlumatların xülasəsidir; şəxsi yoxlama iddiası deyil. Düzəliş və istisnaları aşağıda qeyd edin.</p></section>
+      <div id="blockers" class="notice" hidden></div>
+      <form id="review">
+        <fieldset id="resolution" hidden><legend>İstifadə hüququ üzrə çatışmayan sübutun həlli</legend>
+          <p>Mənbə qeydləri kifayət etmirsə, əsaslandırılmış istifadə əsasını göstərin. URL özü icazə vermir.</p>
+          <label for="basis">İstifadə əsası və şərtləri</label><textarea id="basis" minlength="20" maxlength="1000"></textarea>
+          <label for="licenseUrl">Lisenziya və ya icazə sübutunun HTTPS ünvanı</label><input id="licenseUrl" type="url" maxlength="2000">
+          <label for="attribution">Tələb olunan aidetmə və ya tətbiq edilməmə əsası</label><textarea id="attribution" minlength="3" maxlength="1000"></textarea>
+        </fieldset>
+        <label for="note">Yoxlama qeydi / rədd səbəbi</label><textarea id="note" maxlength="1000" aria-describedby="noteHelp"></textarea>
+        <p id="noteHelp" class="small">Tam sübutlu təsdiq üçün istəyə bağlıdır. Rədd və ya naməlum dəyərlərin qəbulunda ən azı 20 simvolluq mənalı izah tələb olunur.</p>
+        <div class="actions"><button id="approve" class="primary" type="button">Təsdiqlə</button><button id="reject" type="button">Rədd et</button></div>
+        <p id="reviewError" role="alert"></p>
+      </form>
+      <details><summary>Dəyişməz ilkin sübut</summary><pre id="rawEvidence"></pre></details>
+      <details><summary>Qərar tarixçəsi</summary><div id="history"></div></details>
+    </section>
+  </div>
+  <footer>Sahib yoxlaması (Owner Review). Müstəqil üçüncü tərəf yoxlaması deyil.</footer>
+</main>
+<dialog id="confirmation" aria-labelledby="dialogTitle" aria-describedby="consequence">
+  <form id="confirmForm">
+    <h2 id="dialogTitle"></h2><p id="dialogIdentity" class="strong"></p><p id="dialogPart"></p>
+    <p id="consequence"></p><p id="dialogNote" class="preserve"></p>
+    <label class="check"><input id="acknowledgment" type="checkbox" required><span id="acknowledgmentText"></span></label>
+    <p class="small">Təsdiq 60 saniyə ərzində bir dəfə istifadə edilə bilər.</p>
+    <p id="dialogError" role="alert"></p>
+    <div class="actions"><button id="cancel" type="button" autofocus>Geri qayıt</button><button id="commit" class="primary" disabled>Qərarı təsdiqlə</button></div>
+  </form>
+</dialog>
+</body></html>

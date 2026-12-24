@@ -1,0 +1,84 @@
+name: azurapc
+x-logging: &bounded
+  driver: local
+  options: {max-size: "10m", max-file: "3"}
+services:
+  db:
+    logging: *bounded
+    platform: linux/arm64
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: azurapc_setup
+      POSTGRES_DB: azurapc
+      POSTGRES_PASSWORD_FILE: /run/secrets/setup_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets: [setup_password]
+    networks: [data]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    mem_limit: 1g
+    cpus: 1.5
+    shm_size: 128m
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD","pg_isready","-U","azurapc_setup","-d","azurapc"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  app:
+    logging: *bounded
+    platform: linux/arm64
+    build: ../web
+    restart: unless-stopped
+    init: true
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      AZURAPC_ENV: production
+      BETTER_AUTH_URL: https://azurapc.site
+      GOOGLE_AUTH_ENABLED: "false"
+      LEGAL_ACCEPTANCE_ENFORCED: "false"
+      QUOTE_SUBMISSION_ENABLED: "false"
+    secrets: [runtime_password, auth_secret]
+    networks: [data, edge]
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+      - /opt/azurapc/.next/cache:size=128m,uid=1000,gid=1000
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1536m
+    cpus: 2
+    pids_limit: 180
+    healthcheck:
+      test: ["CMD","node","container/health.mjs"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 40s
+  proxy:
+    logging: *bounded
+    platform: linux/arm64
+    image: nginx:stable-bookworm
+    restart: unless-stopped
+    depends_on:
+      app: {condition: service_healthy}
+    networks: [edge]
+    ports: ["127.0.0.1:18080:8080"]
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"]
+    mem_limit: 128m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD-SHELL","nginx -t && curl --silent --fail --max-time 4 -o /dev/null -H 'Host: azurapc.site' http://127.0.0.1:8080/login"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+networks:
+  data: {internal: true}
+  edge: {}
+volumes:
+  pgdata: {}
+secrets:
+  auth_secret: {file: ./private/auth_secret}
+  runtime_password: {file: ./private/runtime_password}
+  setup_password: {file: ./private/setup_password}
